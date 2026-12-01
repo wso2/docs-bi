@@ -73,8 +73,9 @@ jobs:
                   --arg title "$ISSUE_TITLE" \
                   --arg body "$ISSUE_BODY" \
                   '{
-                model: "claude-sonnet-4-5-20250929",
-                max_tokens: 50,
+                model: "claude-haiku-5-5",
+                max_tokens: 100,
+                thinking: { type: "disabled" },
                 messages: [{role: "user", content: ($prompt + "\n\nTitle: " + $title + "\nBody: " + $body)}]
                 }')
 
@@ -99,7 +100,7 @@ jobs:
                 fi
 
                 # Extract category safely; default to empty on parse errors
-                CATEGORY=$(echo "$RESPONSE_BODY" | jq -er '.content[0].text' 2>/dev/null | tr -d '\n' | tr '[:upper:]' '[:lower:]') || CATEGORY=""
+                CATEGORY=$(echo "$RESPONSE_BODY" | jq -er '[.content[] | select(.type == "text") | .text] | join("")' 2>/dev/null | tr -d '\n' | tr '[:upper:]' '[:lower:]') || CATEGORY=""
                 echo "Claude classified the issue as: $CATEGORY"
 
                 # Add AI-Agent/Queued label if a valid category is returned
