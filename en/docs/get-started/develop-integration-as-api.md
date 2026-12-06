@@ -69,7 +69,7 @@ Set `/zvdz/mi-qsg/v1.0` as **Path**, `epResult` as **Result**, and `string` as *
       <img src="{{base_path}}/assets/img/get-started/develop-integration-as-api/add-client.gif" alt="Create New Connection" width="70%"></a>
 
 10. Click ➕ button again and select **Return** from the node panel.  
-11. Select the `epResponse` variable as the **Expression** from the dropdown and click **Save**. This step will return the response from the `HelloWorld` API endpoint.      
+11. Select the `epResult` variable as the **Expression** from the dropdown and click **Save**. This step will return the response from the `HelloWorld` API endpoint.      
 
       <a href="{{base_path}}/assets/img/get-started/develop-integration-as-api/add-return.gif">
       <img src="{{base_path}}/assets/img/get-started/develop-integration-as-api/add-return.gif" alt="Invoke Endpoint" width="70%"></a>
@@ -78,7 +78,7 @@ Set `/zvdz/mi-qsg/v1.0` as **Path**, `epResult` as **Result**, and `string` as *
 
 1. Click on the **Try It** button in the top right corner to run the integration.
 2. If the integration is not running, there will be notification messaging asking to run the integration.
-3. Click **Run Integration** if a notification is appeared.
+3. Click **Run Integration** if a notification appears.
 3. Once the integration is started, Try-it will open up on the right side.
 4. Click on the **Run** button to invoke the `greeting` resource.
 
